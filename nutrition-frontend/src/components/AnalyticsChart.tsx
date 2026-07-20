@@ -1,36 +1,22 @@
 import React from 'react';
-import {
-  PieChart,
-  Pie,
-  Tooltip,
-  ResponsiveContainer
-} from 'recharts';
+import { PieChart, Pie, Tooltip, ResponsiveContainer } from 'recharts';
 import { useIsMobile } from '../hooks/useScreenWidth';
+import type { ChartDataPoint } from '../types/types';
 
 type Props = {
-  data: { label: string; value: number }[];
+  data: ChartDataPoint[];
 };
 
-const COLORS = [
-  '#0088FE',
-  '#00C49F',
-  '#FFBB28',
-  '#FF8042',
-  '#A28CFF',
-  '#FF6699'
-];
+const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#A28CFF', '#FF6699'];
 
 const AnalyticsChart: React.FC<Props> = ({ data }) => {
-  
   const isMobile = useIsMobile();
-  
+
   const chartData = data.map((item, index) => ({
     name: item.label,
     value: item.value,
-    fill: COLORS[index % COLORS.length]
+    fill: COLORS[index % COLORS.length],
   }));
-
-
 
   return (
     <div style={{ width: '100%', height: 400 }}>
@@ -42,10 +28,8 @@ const AnalyticsChart: React.FC<Props> = ({ data }) => {
             nameKey="name"
             cx="50%"
             cy="50%"
-            outerRadius={isMobile? 90:120 }
-            label={({ name, percent }) =>
-              `${name} (${((percent || 0) * 100).toFixed(0)}%)`
-            }
+            outerRadius={isMobile ? 90 : 120}
+            label={({ name, percent }) => `${name} (${((percent || 0) * 100).toFixed(0)}%)`}
           />
 
           <Tooltip />

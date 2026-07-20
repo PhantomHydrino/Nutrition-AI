@@ -1,7 +1,6 @@
-
 import React from 'react';
 
-type Props = {
+export type InputProps = {
   label?: string;
   value: string;
   onChange: (v: string) => void;
@@ -9,7 +8,7 @@ type Props = {
   placeholder?: string;
 };
 
-const Input: React.FC<Props> = ({ label, value, onChange, type = 'text', placeholder }) => {
+const Input: React.FC<InputProps> = ({ label, value, onChange, type = 'text', placeholder }) => {
   return (
     <label className="field">
       <span className="field-label">{label}</span>

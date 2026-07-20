@@ -1,9 +1,19 @@
-
 import React from 'react';
 import Card from './Card';
 
+
+type LegacyFoodLog = {
+  food: string;
+  created_at: string;
+  calories: number;
+  protein: number;
+  carbs: number;
+  fats: number;
+  advice?: string;
+};
+
 type Props = {
-  log: any;
+  log: LegacyFoodLog;
 };
 
 const FoodCard: React.FC<Props> = ({ log }) => {

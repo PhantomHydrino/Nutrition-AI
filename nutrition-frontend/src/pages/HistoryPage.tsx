@@ -1,11 +1,11 @@
-
 import React, { useEffect, useState } from 'react';
 import HistoryList from '../components/HistoryList';
 import { getHistory } from '../api/food';
 import Card from '../components/Card';
+import type { FoodLog } from '../types/types';
 
 const HistoryPage: React.FC = () => {
-  const [logs, setLogs] = useState<any[]>([]);
+  const [logs, setLogs] = useState<FoodLog[]>([]);
 
   useEffect(() => {
     (async () => {

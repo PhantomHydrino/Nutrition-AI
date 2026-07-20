@@ -1,12 +1,12 @@
 import React from 'react';
 
-type Props = {
+export type ButtonProps = {
   children: React.ReactNode;
   onClick?: () => void;
   variant?: 'primary' | 'secondary';
 };
 
-const Button: React.FC<Props> = ({ children, onClick, variant = 'primary' }) => {
+const Button: React.FC<ButtonProps> = ({ children, onClick, variant = 'primary' }) => {
   return (
     <button className={`btn btn-${variant}`} onClick={onClick}>
       {children}

@@ -2,9 +2,10 @@ import React, { useEffect, useState } from 'react';
 import Card from '../components/Card';
 import AnalyticsChart from '../components/AnalyticsChart';
 import { getDaily } from '../api/analytics';
+import type { ChartDataPoint } from '../types/types';
 
 const DailyAnalyticsPage: React.FC = () => {
-  const [data, setData] = useState<{ label: string; value: number }[]>([]);
+  const [data, setData] = useState<ChartDataPoint[]>([]);
 
   useEffect(() => {
     (async () => {

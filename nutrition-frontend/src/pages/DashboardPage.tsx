@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import Card from '../components/Card';
 import Button from '../components/Button';
@@ -7,14 +6,12 @@ import { useNavigate } from 'react-router-dom';
 import FoodForm from '../components/FoodForm';
 import HistoryList from '../components/HistoryList';
 import { getHistory } from '../api/food';
-
-
-
+import type { DailyAnalytics, WeeklyAnalytics, FoodLog } from '../types/types';
 
 const DashboardPage: React.FC = () => {
-  const [daily, setDaily] = useState<any>(null);
-  const [weekly, setWeekly] = useState<any>(null);
-  const [logs, setLogs] = useState<any[]>([]);
+  const [daily, setDaily] = useState<DailyAnalytics | null>(null);
+  const [weekly, setWeekly] = useState<WeeklyAnalytics | null>(null);
+  const [logs, setLogs] = useState<FoodLog[]>([]);
   const navigate = useNavigate();
 
   const loadDashboardData = async () => {
@@ -29,7 +26,7 @@ const DashboardPage: React.FC = () => {
   };
 
   useEffect(() => {
-    loadDashboardData()
+    loadDashboardData();
   }, []);
 
   return (
@@ -39,20 +36,22 @@ const DashboardPage: React.FC = () => {
         <div>Insight: {daily?.insight ?? '-'}</div>
       </Card>
       <Card title="This Week" subtitle="Total calories per day">
-       {weekly &&
-        Object.entries(weekly).map(([day, calories]) => (
-          <div key={day}>
-            {new Date(day).toLocaleDateString(undefined, {
-              weekday: 'long',
-            })}
-            : {calories as number} calories
-          </div>
-        ))}
+        {weekly &&
+          Object.entries(weekly).map(([day, calories]) => (
+            <div key={day}>
+              {new Date(day).toLocaleDateString(undefined, {
+                weekday: 'long',
+              })}
+              : {calories} calories
+            </div>
+          ))}
       </Card>
       <Card title="Add Food" subtitle="Quick analysis">
-        <FoodForm onLog={async() => {
-          await loadDashboardData();
-        }} />
+        <FoodForm
+          onLog={async () => {
+            await loadDashboardData();
+          }}
+        />
       </Card>
       <Card title="Recent Activity" subtitle="Latest logs">
         <HistoryList logs={logs} />

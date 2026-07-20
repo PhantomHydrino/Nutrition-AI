@@ -1,13 +1,12 @@
-
 import React from 'react';
 
-type Props = {
+export type CardProps = {
   title?: string;
   subtitle?: string;
   children: React.ReactNode;
 };
 
-const Card: React.FC<Props> = ({ title, subtitle, children }) => {
+const Card: React.FC<CardProps> = ({ title, subtitle, children }) => {
   return (
     <section className="card">
       {title && <h3 className="card-title">{title}</h3>}

@@ -10,7 +10,7 @@ import {
   LineElement,
   LineController,
   BarController,
-} from "chart.js";
+} from 'chart.js';
 
 ChartJS.register(
   ArcElement,
