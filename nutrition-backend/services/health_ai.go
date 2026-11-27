@@ -63,11 +63,12 @@ func AskHealthAI(input HealthAIInput) (*HealthAIInsights, error) {
 	prompt := buildHealthPrompt(input)
 
 	body := map[string]any{
-		"model": "llama-3.3-70b-versatile",
+		"model": "openai/gpt-oss-20b",
 		"messages": []map[string]string{
 			{"role": "user", "content": prompt},
 		},
-		"temperature": 0.6,
+		"temperature":           0.6,
+		"max_completion_tokens": 6000,
 	}
 
 	jsonBody, err := json.Marshal(body)

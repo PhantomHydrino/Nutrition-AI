@@ -63,7 +63,7 @@ func AnalyzeWithAI(food string) (*NutritionResponse, error) {
 	`, food)
 
 	body := map[string]any{
-		"model": "llama-3.3-70b-versatile",
+		"model": "openai/gpt-oss-20b",
 		"messages": []map[string]string{
 			{"role": "user", "content": prompt},
 		},

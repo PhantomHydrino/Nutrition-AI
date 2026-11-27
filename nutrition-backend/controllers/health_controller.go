@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"time"
 
+	"log"
 	"nutrition-backend/db"
 	"nutrition-backend/models"
 	"nutrition-backend/services"
@@ -119,19 +120,26 @@ func GetHealthSummary(c *gin.Context) {
 	}
 
 	aiInsights, err := services.AskHealthAI(aiInput)
+	// if err != nil {
+	// 	// AI failure is non-fatal — return deterministic data with a nil AI block
+	// 	c.JSON(http.StatusOK, HealthSummaryResponse{
+	// 		Profile:      profile,
+	// 		Metabolism:   metabolism,
+	// 		BMI:          bmi,
+	// 		Diet:         diet,
+	// 		Fitness:      fitness,
+	// 		FitnessScore: fitnessScore,
+	// 		AIInsights:   nil,
+	// 		GeneratedAt:  time.Now(),
+	// 	})
+	// 	return
+	// }
+
 	if err != nil {
-		// AI failure is non-fatal — return deterministic data with a nil AI block
-		c.JSON(http.StatusOK, HealthSummaryResponse{
-			Profile:      profile,
-			Metabolism:   metabolism,
-			BMI:          bmi,
-			Diet:         diet,
-			Fitness:      fitness,
-			FitnessScore: fitnessScore,
-			AIInsights:   nil,
-			GeneratedAt:  time.Now(),
-		})
-		return
+		// Log the actual error instead of silently ignoring it.
+		log.Printf("❌ Health AI failed: %v", err)
+	} else {
+		log.Println("✅ Health AI insights generated successfully")
 	}
 
 	// 5. Merge and respond
