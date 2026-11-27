@@ -1,6 +1,12 @@
 import api from './index';
 import type { HealthProfile, HealthSummary } from '../types/types';
 
+
+export interface RecommendationFeedback {
+  worked: boolean;
+  comment: string;
+}
+
 /**
  * Create / Update health profile
  * POST /health/profile
@@ -26,4 +32,15 @@ export const getHealthProfile = async (): Promise<HealthProfile> => {
 export const getHealthSummary = async (): Promise<HealthSummary> => {
   const res = await api.get('/health/summary');
   return res.data;
+};
+
+export const submitRecommendationFeedback = async (
+  data: RecommendationFeedback
+) => {
+  const response = await api.post(
+    '/health/recommendation/feedback',
+    data
+  );
+
+  return response.data;
 };

@@ -49,8 +49,6 @@ func AnalyzeFood(c *gin.Context) {
 		Advice:   result.Advice,
 	}
 
-	fmt.Println("hello world")
-
 	res := db.DB.Create(&log)
 	fmt.Println("DB ERROR:", res.Error)
 	fmt.Println("ROWS:", res.RowsAffected)

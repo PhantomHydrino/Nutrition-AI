@@ -182,3 +182,80 @@
     border-right-color: var(--border);
   }
 }
+
+
+
+.recommendation-feedback {
+  background: white;
+  border: 1px solid #e5d9f0;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.feedback-heading h2 {
+  margin-bottom: 8px;
+  color: #6b3fa0;
+}
+
+.feedback-heading p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.recommendation-feedback textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  resize: vertical;
+  font: inherit;
+  margin: 15px 0;
+}
+
+.feedback-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.feedback-actions button {
+  flex: 1;
+  min-width: 140px;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.feedback-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.feedback-yes {
+  background: #e4f5e9;
+  color: #267443;
+}
+
+.feedback-no {
+  background: #fff0ed;
+  color: #c04c3d;
+}
+
+.feedback-message {
+  color: #6b3fa0;
+}
+
+.feedback-error {
+  color: #d32f2f;
+}
+
+.recommendation-feedback small {
+  display: block;
+  margin-top: 15px;
+  color: #888;
+}

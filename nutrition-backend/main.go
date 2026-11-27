@@ -45,7 +45,8 @@ func main() {
 		&models.User{},
 		&models.FoodLog{},
 		&models.AICache{},
-		&models.UserProfile{}, // ← new: required for health features
+		&models.UserProfile{},
+		&models.HealthRecommendation{},
 	)
 
 	// 3. Register routes

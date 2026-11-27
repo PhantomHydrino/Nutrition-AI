@@ -141,4 +141,12 @@ export interface HealthSummary {
   fitness: FitnessInfo;
   fitness_score: FitnessScoreInfo;
   ai_insights: AiInsights;
+  recommendation_status:
+    | 'active'
+    | 'pending_feedback'
+    | 'needs_regeneration';
+
+  recommendation_expires_at: string;
+
+  generated_at: string;
 }

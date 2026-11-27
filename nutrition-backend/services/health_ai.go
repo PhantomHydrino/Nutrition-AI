@@ -137,102 +137,102 @@ func buildHealthPrompt(in HealthAIInput) string {
 	}
 
 	return fmt.Sprintf(`
-You are a world-class registered dietitian and certified personal trainer.
-Analyse the data below and return ONLY a minified JSON object — no markdown, no backticks, no explanation.
+		You are a world-class registered dietitian and certified personal trainer.
+		Analyse the data below and return ONLY a minified JSON object — no markdown, no backticks, no explanation.
 
-=== USER PROFILE ===
-Age: %d | Gender: %s | Height: %.1f cm | Weight: %.1f kg | Activity: %s
+		=== USER PROFILE ===
+		Age: %d | Gender: %s | Height: %.1f cm | Weight: %.1f kg | Activity: %s
 
-=== METABOLISM ===
-BMR: %.2f kcal/day | TDEE: %.2f kcal/day | Multiplier: %.3f
-System note: %s
+		=== METABOLISM ===
+		BMR: %.2f kcal/day | TDEE: %.2f kcal/day | Multiplier: %.3f
+		System note: %s
 
-=== BMI ===
-BMI: %.1f | Category: %s | Health Risk: %s
-Ideal weight: %.1f–%.1f kg
+		=== BMI ===
+		BMI: %.1f | Category: %s | Health Risk: %s
+		Ideal weight: %.1f–%.1f kg
 
-=== DIET (target %.0f kcal/day) ===
-Protein: %.0fg (%.0f kcal) | Carbs: %.0fg (%.0f kcal) | Fats: %.0fg (%.0f kcal)
+		=== DIET (target %.0f kcal/day) ===
+		Protein: %.0fg (%.0f kcal) | Carbs: %.0fg (%.0f kcal) | Fats: %.0fg (%.0f kcal)
 
-=== FITNESS ===
-Level: %s | Est. weekly burn: %.0f kcal
-BMI recs: %s
+		=== FITNESS ===
+		Level: %s | Est. weekly burn: %.0f kcal
+		BMI recs: %s
 
-=== FITNESS SCORE ===
-Score: %d/100
-Rating: %s
+		=== FITNESS SCORE ===
+		Score: %d/100
+		Rating: %s
 
-=== RECENT FOOD LOGS ===
-%s
+		=== RECENT FOOD LOGS ===
+		%s
 
-=== TASK ===
-Write warm, specific, actionable narratives for this individual — not generic advice.
-Reference their actual numbers. Be concise (2–4 sentences per field).
-
-
-Requirements for Weekly Plan:
-- Include exactly 7 entries (Monday through Sunday).
-- Each day must contain:
-  - day
-  - focus
-  - duration_minutes
-  - rest_day
-  - exercises
-- Rest days should have rest_day=true, duration_minutes=0, and exercises=[].
-- Workout days should contain 4–8 specific exercises.
-- Tailor intensity appropriately for the user's fitness level and BMI.
-- Include a balanced mix of strength, cardio, mobility, and recovery throughout the week.
+		=== TASK ===
+		Write warm, specific, actionable narratives for this individual — not generic advice.
+		Reference their actual numbers. Be concise (2–4 sentences per field).
 
 
-Return exactly this JSON shape:
-{
-	"overall_summary": "string",
-	"metabolism_narrative": "string",
-	"bmi_narrative": "string",
-	"diet_narrative": "string",
-	"fitness_narrative": "string",
-	"food_log_insight": "string",
-	"top_priorities": ["string", "string", "string"],
-	"weekly_goal": "string",
-  
-  	"weekly_plan": [
-	{
-		"day": "Monday",
-		"focus": "",
-		"duration_minutes": 0,
-		"rest_day": false,
-		"exercises": []
+		Requirements for Weekly Plan:
+		- Include exactly 7 entries (Monday through Sunday).
+		- Each day must contain:
+		- day
+		- focus
+		- duration_minutes
+		- rest_day
+		- exercises
+		- Rest days should have rest_day=true, duration_minutes=0, and exercises=[].
+		- Workout days should contain 4–8 specific exercises.
+		- Tailor intensity appropriately for the user's fitness level and BMI.
+		- Include a balanced mix of strength, cardio, mobility, and recovery throughout the week.
+
+
+		Return exactly this JSON shape:
+		{
+			"overall_summary": "string",
+			"metabolism_narrative": "string",
+			"bmi_narrative": "string",
+			"diet_narrative": "string",
+			"fitness_narrative": "string",
+			"food_log_insight": "string",
+			"top_priorities": ["string", "string", "string"],
+			"weekly_goal": "string",
+		
+			"weekly_plan": [
+			{
+				"day": "Monday",
+				"focus": "",
+				"duration_minutes": 0,
+				"rest_day": false,
+				"exercises": []
+				}
+			], 
+			
+			"meal_plan":[
+			{
+			"meal":"",
+			"timing":"",
+			"calories":0,
+			"foods":[]
+			}
+		],
+
+
+			
+
+		"recommended_food_groups":{
+
+			"proteins":[],
+
+			"carbohydrates":[],
+
+			"healthy_fats":[],
+
+			"vegetables":[],
+
+			"fruits":[]
+		},
+
+		"tips":[]
 		}
-	], 
-	
-	"meal_plan":[
-    {
-      "meal":"",
-      "timing":"",
-      "calories":0,
-      "foods":[]
-    }
-  ],
-
-
-  	
-
-  "recommended_food_groups":{
-
-    "proteins":[],
-
-    "carbohydrates":[],
-
-    "healthy_fats":[],
-
-    "vegetables":[],
-
-    "fruits":[]
-  },
-
-  "tips":[]
-}
-`,
+		`,
 		in.Profile.Age, in.Profile.Gender,
 		in.Profile.Height, in.Profile.Weight, in.Profile.ActivityLevel,
 		in.Metabolism.BMR, in.Metabolism.TDEE, in.Metabolism.ActivityMultiplier,

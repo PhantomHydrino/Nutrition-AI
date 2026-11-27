@@ -54,5 +54,9 @@ func RegisterRoutes(router *gin.Engine) {
 		health.POST("/profile", controllers.UpdateProfile)
 		health.GET("/profile", controllers.GetProfile)
 		health.GET("/summary", controllers.GetHealthSummary)
+		health.POST(
+			"/recommendation/feedback",
+			controllers.SubmitRecommendationFeedback,
+		)
 	}
 }

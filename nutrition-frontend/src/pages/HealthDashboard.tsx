@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import BMIChart from '../components/BMIChart';
 import BMIIndicator from '../components/BMIIndicator';
@@ -10,26 +10,26 @@ import WorkoutSuggestionCard from '../components/WorkoutSuggestionCard';
 
 import { getHealthSummary } from '../api/health';
 import type { HealthSummary } from '../types/types';
+import RecommendationFeedback from '../components/RecommendationFeedback';
 
 export default function HealthDashboard() {
   const [loading, setLoading] = useState(true);
   const [summary, setSummary] = useState<HealthSummary | null>(null);
 
-  useEffect(() => {
-    const loadDashboard = async () => {
-      try {
-        const data = await getHealthSummary();
-
-        setSummary(data);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadDashboard();
+  const loadDashboard = useCallback(async () => {
+    try {
+      const data = await getHealthSummary();
+      setSummary(data);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    loadDashboard();
+  }, [loadDashboard]);
 
   if (loading) {
     return <h2>Loading Health Dashboard...</h2>;
@@ -82,6 +82,13 @@ export default function HealthDashboard() {
       {/* Fitness */}
 
       <FitnessScoreCard summary={summary} />
+
+      {/* Recommendation feedback */}
+      {summary.recommendation_status === 'pending_feedback' && (
+        <RecommendationFeedback
+          onSubmitted={loadDashboard}
+        />
+      )}
     </div>
   );
 }

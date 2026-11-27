@@ -83,8 +83,6 @@ func AnalyzeWithAI(food string) (*NutritionResponse, error) {
 	)
 	req.Header.Set("Content-Type", "application/json")
 
-	fmt.Printf("LEN=%d\n", len(os.Getenv("GROQ_API_KEY")))
-
 	client := &http.Client{}
 
 	resp, err := client.Do(req)
@@ -99,8 +97,6 @@ func AnalyzeWithAI(food string) (*NutritionResponse, error) {
 	if err != nil {
 		return nil, err
 	}
-
-	fmt.Println(string(raw))
 
 	var groqResp map[string]any
 	if err := json.Unmarshal(raw, &groqResp); err != nil {
