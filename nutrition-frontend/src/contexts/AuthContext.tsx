@@ -10,6 +10,10 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [token, setToken] = useState<string | null>(localStorage.getItem('token'));
   const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState('');
+
+
+
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -40,30 +44,40 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const login = async (email: string, password: string) => {
-    const t = await loginApi(email, password);
-
-    localStorage.setItem('token', t);
-
-    setAuthToken(t);
-
-    setToken(t);
-
     try {
-      // Check if the user has already created a health profile
-      await getHealthProfile();
+      const t = await loginApi(email, password);
 
-      // Profile exists
-      navigate('/dashboard');
-    } catch (error: any) {
-      // Backend returns 404 if no profile exists
-      if (error?.response?.status === 404) {
-        navigate('/health-profile');
-      } else {
-        console.error(error);
-
-        // Something else went wrong
-        navigate('/dashboard');
+      if (!t) {
+        setErrorMessage('Authentication token was not received.');
+        return;
       }
+
+      localStorage.setItem('token', t);
+      setAuthToken(t);
+      setToken(t);
+
+      try {
+        await getHealthProfile();
+        navigate('/dashboard');
+      } catch (error: any) {
+        if (error?.response?.status === 404) {
+          navigate('/health-profile');
+        } else {
+          setErrorMessage(
+            error?.response?.data?.message ||
+            error?.response?.data?.error ||
+            error?.message ||
+            'Something went wrong.'
+          );
+        }
+      }
+    } catch (error: any) {
+      setErrorMessage(
+        error?.response?.data?.message ||
+        error?.response?.data?.error ||
+        error?.message ||
+        'Invalid email or password.'
+      );
     }
   };
 
@@ -75,11 +89,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     navigate('/login');
   };
 
+  const clearError = () => {
+    setErrorMessage('');
+  };
+
   if (loading == true) {
     return <div>....loading....</div>;
   }
   return (
-    <AuthContext.Provider value={{ token, login, logout, loading }}>
+    <AuthContext.Provider value={{ token, login, logout, loading, errorMessage, clearError }}>
       {children}
     </AuthContext.Provider>
   );

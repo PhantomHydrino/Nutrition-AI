@@ -97,3 +97,4 @@ uploads/
 
 # OS generated files
 ehthumbs.db
+.wrangler/

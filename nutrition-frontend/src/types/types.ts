@@ -15,6 +15,8 @@ export interface AuthContextType {
   login: (email: string, password: string) => Promise<void>;
   logout: () => void;
   loading: boolean;
+  errorMessage:string;
+  clearError:()=>void;
 }
 
 // ---------------------------------------------------------------------------

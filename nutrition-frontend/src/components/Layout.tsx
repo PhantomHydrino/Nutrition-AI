@@ -44,12 +44,25 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               Health Dashboard
             </Link>
 
+            <button
+              className="btn mobile-logout"
+              onClick={() => {
+                setMenuOpen(false);
+                logout();
+              }}
+            >
+              Logout
+            </button>
+
             
           </nav>
 
           <button className="btn desktop-logout" onClick={logout}>
             Logout
           </button>
+
+
+
         </header>
       )}
 

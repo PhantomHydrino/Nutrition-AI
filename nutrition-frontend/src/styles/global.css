@@ -24,6 +24,12 @@ body {
   color: var(--text);
 }
 
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .app-header {
   display: flex;
   justify-content: space-between;
@@ -53,7 +59,10 @@ body {
 .container {
   padding: 20px;
   max-width: 1100px;
+  width: 100%;
   margin: 0 auto;
+  flex: 1;
+  min-height: 0;
 }
 
 .btn {
@@ -87,8 +96,10 @@ body {
 }
 
 .field {
-  display: block;
+  display: flex;
+  flex-direction: column;
   margin-bottom: 12px;
+  width: 20em;
 }
 
 .field-label {
@@ -98,9 +109,8 @@ body {
 }
 
 .field-input {
-  height: 100%;
+  height: 3em;
   width: 100%;
-  padding: 1em;
   border: 1px solid #d1d5db;
   border-radius: 6px;
 }
@@ -150,9 +160,13 @@ body {
 }
 
 .app-footer {
+  width: 100%;
   text-align: center;
-  padding: 16px;
   color: var(--muted);
+  padding: 16px;
+  margin-top: auto;
+  background: var(--surface);
+  border-top: 1px solid #e5e7eb;
 }
 
 .menu-btn {
@@ -165,6 +179,276 @@ body {
 }
 
 
+.signing-heading{
+  width: 20em;
+}
+
+
+
+
+.error-modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(15, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  animation: darkness 0.3s ease forwards;
+  overflow: hidden;
+}
+
+.error-modal {
+  position: relative;
+  width: 300px;
+  padding: 30px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fffafa, #ffdada);
+  border: 1px solid #ff7777;
+  text-align: center;
+
+  box-shadow:
+    0 0 25px rgba(255, 0, 0, 0.6),
+    0 0 80px rgba(255, 0, 0, 0.3);
+
+  overflow: visible;
+  animation: blastIn 0.55s cubic-bezier(.1,.8,.3,1.3);
+}
+
+/* CONTENT */
+.modal-content {
+  position: relative;
+  z-index: 5;
+}
+
+.error-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #dc2626;
+  color: white;
+  font-size: 45px;
+  font-weight: 900;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 25px #ff5555;
+}
+
+.error-modal h3 {
+  color: #991b1b;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.error-modal p {
+  color: #7f1d1d;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.error-modal button {
+  background: #b91c1c;
+  color: white;
+  border: none;
+  padding: 11px 24px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+/* INITIAL BLAST */
+.explosion-flash {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 8;
+  animation: flash 0.5s ease-out;
+}
+
+/* SHOCKWAVE */
+.shockwave {
+  position: absolute;
+  inset: 0;
+  border: 5px solid #ff3333;
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 2;
+  animation: shockwave 0.65s ease-out;
+}
+
+/* GLASS SHARDS */
+.glass-shards {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.glass-shards span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 25px solid rgba(180, 20, 20, 0.65);
+
+  opacity: 0;
+  filter: drop-shadow(0 0 3px #ff7777);
+}
+
+/* ENTER */
+@keyframes blastIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.05);
+    filter: brightness(5);
+  }
+
+  35% {
+    opacity: 1;
+    transform: scale(1.2);
+    filter: brightness(2);
+  }
+
+  55% {
+    transform: scale(0.9);
+  }
+
+  75% {
+    transform: scale(1.06);
+  }
+
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes flash {
+  0% { opacity: 0.95; transform: scale(0.1); }
+  35% { opacity: 0.7; transform: scale(1.5); }
+  100% { opacity: 0; transform: scale(2.5); }
+}
+
+@keyframes shockwave {
+  0% {
+    transform: scale(0.5);
+    opacity: 1;
+    box-shadow: 0 0 30px red;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+    box-shadow: 0 0 80px red;
+  }
+}
+
+@keyframes darkness {
+  from { background: rgba(0,0,0,0); }
+  to { background: rgba(15,0,0,0.8); }
+}
+
+/* EXIT: GLASS SHATTER */
+.error-modal.fade-out {
+  animation: shatter 0.45s ease-in forwards;
+}
+
+.error-modal-overlay.fade-out {
+  animation: disappear 0.5s ease-in forwards;
+}
+
+.error-modal.fade-out .modal-content {
+  animation: contentBreak 0.4s ease-in forwards;
+}
+
+.error-modal.fade-out .glass-shards span {
+  animation: shardFly 0.45s ease-in forwards;
+  animation-delay: calc(var(--i) * 0.012s);
+}
+
+@keyframes shatter {
+  0% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+    filter: brightness(1);
+  }
+  30% {
+    transform: scale(1.08) rotate(-3deg);
+    filter: brightness(2);
+  }
+  100% {
+    transform: scale(0.3) rotate(12deg);
+    opacity: 0;
+    filter: blur(12px) brightness(3);
+  }
+}
+
+@keyframes contentBreak {
+  to {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes shardFly {
+  0% {
+    opacity: 0;
+    transform: translate(0,0) rotate(0) scale(0.5);
+  }
+
+  15% { opacity: 1; }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(
+        calc(cos(var(--i) * 30deg) * 180px),
+        calc(sin(var(--i) * 30deg) * 180px)
+      )
+      rotate(720deg)
+      scale(0.2);
+  }
+}
+
+@keyframes disappear {
+  to {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error-modal-overlay,
+  .error-modal,
+  .error-modal.fade-out,
+  .error-modal-overlay.fade-out,
+  .error-modal.fade-out .modal-content,
+  .error-modal.fade-out .glass-shards span,
+  .explosion-flash,
+  .shockwave {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.desktop-logout {
+  display: block;
+}
+
+.mobile-logout {
+  display: none;
+}
+
 
 @media (max-width: 768px) {
   .menu-btn {
@@ -173,6 +457,14 @@ body {
 
   .desktop-logout {
     display: none;
+  }
+
+  .signing-heading{
+    width: 100%;
+  }
+
+  .field {
+    width: 100%;
   }
 
   .nav {
@@ -202,5 +494,6 @@ body {
   .mobile-logout {
     display: block;
     margin: 1rem;
+    width: calc(100% - 2rem);
   }
 }
