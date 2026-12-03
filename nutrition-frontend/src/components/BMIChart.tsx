@@ -6,6 +6,7 @@ import {
   Title,
   Tooltip,
   Legend,
+  type ScriptableScaleContext,
 } from 'chart.js';
 
 import { Bar } from 'react-chartjs-2';
@@ -57,6 +58,13 @@ export default function BMIChart({ bmi }: BMIChartProps) {
     },
 
     scales: {
+      x: {
+        ticks: {
+          font: (context:ScriptableScaleContext) => ({
+            weight: context.tick.label === 'Your BMI' ? 'bold' as const : 'normal' as const,
+          }),
+        },
+      },
       y: {
         beginAtZero: true,
 

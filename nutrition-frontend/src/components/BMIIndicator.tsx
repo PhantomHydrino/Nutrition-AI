@@ -138,73 +138,91 @@ export default function BMIIndicator({ bmi, category, position }: BMIIndicatorPr
           />
         </div>
       </div>
-
+      
       {/* Labels */}
 
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(4,1fr)',
+          gridTemplateColumns: '18.5% 31.5% 20% 30%',
           marginTop: '18px',
           fontWeight: 600,
           color: '#555',
-          fontSize: '15px',
+          fontSize: 'clamp(10px, 3vw, 15px)',
+          gap: 0,
         }}
       >
-        <div
-          style={{
-            textAlign: 'left',
-          }}
-        >
+        <div style={{ textAlign: 'left', overflowWrap: 'anywhere' }}>
           Underweight
         </div>
 
-        <div
-          style={{
-            textAlign: 'center',
-          }}
-        >
+        <div style={{ textAlign: 'center', overflowWrap: 'anywhere' }}>
           Normal
         </div>
 
-        <div
-          style={{
-            textAlign: 'center',
-          }}
-        >
+        <div style={{ textAlign: 'center', overflowWrap: 'anywhere' }}>
           Overweight
         </div>
 
-        <div
-          style={{
-            textAlign: 'right',
-          }}
-        >
+        <div style={{ textAlign: 'right', overflowWrap: 'anywhere' }}>
           Obese
         </div>
       </div>
 
+
+
       {/* Scale */}
 
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          marginTop: '12px',
-          fontSize: '13px',
-          color: '#777',
-        }}
-      >
-        <span>0</span>
+        <div
+          style={{
+            position: 'relative',
+            height: '20px',
+            marginTop: '12px',
+            fontSize: 'clamp(11px, 2.8vw, 13px)',
+            color: '#777',
+          }}
+        >
+          <span style={{
+            position: 'absolute',
+            left: '0%',
+            transform: 'translateX(0)',
+          }}>
+            0
+          </span>
 
-        <span>18.5</span>
+          <span style={{
+            position: 'absolute',
+            left: '18.5%',
+            transform: 'translateX(-50%)',
+          }}>
+            18.5
+          </span>
 
-        <span>25</span>
+          <span style={{
+            position: 'absolute',
+            left: '50%',
+            transform: 'translateX(-50%)',
+          }}>
+            25
+          </span>
 
-        <span>30</span>
+          <span style={{
+            position: 'absolute',
+            left: '70%',
+            transform: 'translateX(-50%)',
+          }}>
+            30
+          </span>
 
-        <span>40+</span>
-      </div>
+          <span style={{
+            position: 'absolute',
+            right: '0%',
+            transform: 'translateX(0)',
+          }}>
+            40+
+          </span>
+        </div>
+
     </div>
   );
 }
