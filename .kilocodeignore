@@ -1,0 +1,10 @@
+# Environment variables everywhere
+**/.env
+**/.env.*
+**/.dev.vars
+**/.dev.vars.*
+
+# Credentials
+**/secrets/**
+**/*.pem
+**/*.key
