@@ -17,6 +17,10 @@ export default function HealthProfileSetupPage() {
 
   const [activity, setActivity] = useState('');
 
+  const [country, setCountry] = useState('');
+  const [dietType, setDietType] = useState('');
+  const [foodExclusions, setFoodExclusions] = useState('');
+
   const submit = async () => {
     await updateHealthProfile({
       age: Number(age),
@@ -28,6 +32,10 @@ export default function HealthProfileSetupPage() {
       weight: Number(weight),
 
       activity_level: activity.toLowerCase(),
+
+      country: country.toLowerCase(),
+      diet_type: dietType.toLowerCase(),
+      food_exclusions: foodExclusions,
     });
 
     navigate('/dashboard');
@@ -66,6 +74,27 @@ export default function HealthProfileSetupPage() {
           { label: 'Active', value: 'active' },
           { label: 'Very Active', value: 'very_active' },
         ]}
+      />
+
+      <Input label="Country" value={country} onChange={setCountry} placeholder="e.g. India, USA, UK" />
+
+      <Input
+        label="Diet Type"
+        value={dietType}
+        onChange={setDietType}
+        placeholder="Select diet type"
+        options={[
+          { label: 'Vegan', value: 'vegan' },
+          { label: 'Vegetarian', value: 'vegetarian' },
+          { label: 'Non-Vegetarian', value: 'non_vegetarian' },
+        ]}
+      />
+
+      <Input
+        label="Foods to Exclude"
+        value={foodExclusions}
+        onChange={setFoodExclusions}
+        placeholder="e.g. beef, pork, shellfish"
       />
 
       <Button onClick={submit} variant="primary">

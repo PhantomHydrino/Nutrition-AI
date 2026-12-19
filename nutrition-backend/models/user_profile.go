@@ -18,6 +18,15 @@ type UserProfile struct {
 	// One of: "sedentary" | "light" | "moderate" | "active" | "very_active"
 	ActivityLevel string
 
+	// User's country for region-aware diet suggestions (e.g. "India", "USA", "UK").
+	Country string
+
+	// One of: "vegan" | "vegetarian" | "non_vegetarian".
+	DietType string
+
+	// Comma-separated list of foods the user wants excluded (e.g. "beef, pork, shellfish").
+	FoodExclusions string
+
 	CreatedAt time.Time
 	UpdatedAt time.Time
 }

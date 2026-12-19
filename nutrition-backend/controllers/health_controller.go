@@ -26,6 +26,10 @@ type ProfileRequest struct {
 	Age           int     `json:"age"`
 	Gender        string  `json:"gender"`
 	ActivityLevel string  `json:"activity_level"`
+
+	Country       string `json:"country"`
+	DietType      string `json:"diet_type"` // "vegan" | "vegetarian" | "non_vegetarian"
+	FoodExclusions string `json:"food_exclusions"`
 }
 
 func UpdateProfile(c *gin.Context) {
@@ -45,6 +49,9 @@ func UpdateProfile(c *gin.Context) {
 	profile.Age = req.Age
 	profile.Gender = req.Gender
 	profile.ActivityLevel = req.ActivityLevel
+	profile.Country = req.Country
+	profile.DietType = req.DietType
+	profile.FoodExclusions = req.FoodExclusions
 
 	if result.Error != nil {
 		db.DB.Create(&profile)
@@ -224,6 +231,10 @@ func GetHealthSummary(c *gin.Context) {
 		Fitness:      fitness,
 		FitnessScore: fitnessScore,
 		FoodLogs:     foodLogs,
+
+		Country:       profile.Country,
+		DietType:      profile.DietType,
+		FoodExclusions: profile.FoodExclusions,
 	}
 
 	// 5. Retrieve existing recommendation or generate a new one

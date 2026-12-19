@@ -62,6 +62,9 @@ export interface HealthProfile {
   height: number;
   weight: number;
   activity_level: string;
+  country: string;
+  diet_type: string; // "vegan" | "vegetarian" | "non_vegetarian"
+  food_exclusions: string;
 }
 
 // ---------------------------------------------------------------------------

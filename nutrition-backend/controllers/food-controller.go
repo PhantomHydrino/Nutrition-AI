@@ -65,5 +65,9 @@ func GetFoodHistory(c *gin.Context) {
 		Order("created_at desc").
 		Find(&logs)
 
+	if logs == nil {
+		logs = []models.FoodLog{}
+	}
+
 	c.JSON(200, logs)
 }

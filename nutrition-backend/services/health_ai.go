@@ -55,6 +55,11 @@ type HealthAIInput struct {
 	Fitness      FitnessAdvice
 	FitnessScore FitnessScore
 	FoodLogs     []models.FoodLog
+
+	// Region-aware diet preferences.
+	Country        string
+	DietType       string // "vegan" | "vegetarian" | "non_vegetarian"
+	FoodExclusions string // comma-separated foods to exclude
 }
 
 // AskHealthAI sends all deterministic health data to the LLM and returns
@@ -141,7 +146,7 @@ func buildHealthPrompt(in HealthAIInput) string {
 		Analyse the data below and return ONLY a minified JSON object — no markdown, no backticks, no explanation.
 
 		=== USER PROFILE ===
-		Age: %d | Gender: %s | Height: %.1f cm | Weight: %.1f kg | Activity: %s
+		Age: %d | Gender: %s | Height: %.1f cm | Weight: %.1f kg | Activity: %s | Country: %s | Diet Type: %s | Foods to Exclude: %s
 
 		=== METABOLISM ===
 		BMR: %.2f kcal/day | TDEE: %.2f kcal/day | Multiplier: %.3f
@@ -169,6 +174,10 @@ func buildHealthPrompt(in HealthAIInput) string {
 		Write warm, specific, actionable narratives for this individual — not generic advice.
 		Reference their actual numbers. Be concise (2–4 sentences per field).
 
+		=== DIET PREFERENCES ===
+		- Country: %s — tailor meal_plan and recommended_food_groups to foods commonly available and culturally appropriate in this country.
+		- Diet Type: %s — if "vegan", exclude all animal products (meat, dairy, eggs, honey). If "vegetarian", exclude meat/fish but allow dairy and eggs. If "non_vegetarian", no animal-product restrictions beyond exclusions below.
+		- Foods to Exclude: %s — never include these foods in meal_plan or recommended_food_groups, even if they fit the diet type.
 
 		Requirements for Weekly Plan:
 		- Include exactly 7 entries (Monday through Sunday).
@@ -235,6 +244,7 @@ func buildHealthPrompt(in HealthAIInput) string {
 		`,
 		in.Profile.Age, in.Profile.Gender,
 		in.Profile.Height, in.Profile.Weight, in.Profile.ActivityLevel,
+		in.Profile.Country, in.Profile.DietType, in.Profile.FoodExclusions,
 		in.Metabolism.BMR, in.Metabolism.TDEE, in.Metabolism.ActivityMultiplier,
 		in.Metabolism.Interpretation,
 		in.BMI.BMI, in.BMI.Category, in.BMI.HealthRisk,
@@ -247,6 +257,7 @@ func buildHealthPrompt(in HealthAIInput) string {
 		strings.Join(in.Fitness.BMIRecommendations, "; "),
 		in.FitnessScore.Score, in.FitnessScore.Rating,
 		logLines,
+		in.Profile.Country, in.Profile.DietType, in.Profile.FoodExclusions,
 	)
 }
 

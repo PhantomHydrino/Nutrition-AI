@@ -8,7 +8,7 @@ type Props = {
 const HistoryList: React.FC<Props> = ({ logs }) => {
   console.log(logs);
 
-  if (!logs.length) return <div>No history yet.</div>;
+  if (!Array.isArray(logs) || !logs.length) return <div>No history yet.</div>;
   return (
     <div className="history-grid">
       {logs.map((l, index) => (

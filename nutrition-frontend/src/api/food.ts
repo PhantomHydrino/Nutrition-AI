@@ -8,5 +8,6 @@ export const analyzeFood = async (food: string): Promise<FoodLog> => {
 
 export const getHistory = async (): Promise<FoodLog[]> => {
   const res = await api.get('/food/history');
-  return res.data;
+  const data = res.data;
+  return Array.isArray(data) ? data : [];
 };
