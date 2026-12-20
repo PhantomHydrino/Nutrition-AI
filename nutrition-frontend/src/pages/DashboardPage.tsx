@@ -5,6 +5,7 @@ import { getDaily, getWeekly } from '../api/analytics';
 import { useNavigate } from 'react-router-dom';
 import FoodForm from '../components/FoodForm';
 import HistoryList from '../components/HistoryList';
+import GtaLoading from '../components/GtaLoading';
 import { getHistory } from '../api/food';
 import type { DailyAnalytics, WeeklyAnalytics, FoodLog } from '../types/types';
 
@@ -12,17 +13,22 @@ const DashboardPage: React.FC = () => {
   const [daily, setDaily] = useState<DailyAnalytics | null>(null);
   const [weekly, setWeekly] = useState<WeeklyAnalytics | null>(null);
   const [logs, setLogs] = useState<FoodLog[]>([]);
+  const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
   const loadDashboardData = async () => {
-    const d = await getDaily();
-    setDaily(d);
+    try {
+      const d = await getDaily();
+      setDaily(d);
 
-    const w = await getWeekly();
-    setWeekly(w);
+      const w = await getWeekly();
+      setWeekly(w);
 
-    const hist = await getHistory();
-    setLogs(hist);
+      const hist = await getHistory();
+      setLogs(hist);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -31,6 +37,7 @@ const DashboardPage: React.FC = () => {
 
   return (
     <div className="dashboard-grid">
+      <GtaLoading show={loading} text="LOADING CITY MAP" />
       <Card title="Today" subtitle="Calorie intake for today">
         <div>Calories: {daily?.calories ?? '-'}</div>
         <div>Insight: {daily?.insight ?? '-'}</div>

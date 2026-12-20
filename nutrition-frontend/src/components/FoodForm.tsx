@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Input from './Input';
 import Button from './Button';
+import GtaLoading from './GtaLoading';
 import { analyzeFood } from '../api/food';
 import Card from './Card';
 import type { FoodLog } from '../types/types';
@@ -33,6 +34,7 @@ const FoodForm: React.FC<Props> = ({ onLog }) => {
 
   return (
     <Card title="Analyze Food">
+      <GtaLoading show={loading} text="SCANNING PLATE" />
       <div className="form-grid">
         <Input value={food} onChange={setFood} placeholder="e.g., 1 bowl of oats" />
 

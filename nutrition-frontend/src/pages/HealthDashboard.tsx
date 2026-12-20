@@ -7,6 +7,7 @@ import FitnessScoreCard from '../components/FitnessScoreCard';
 import MacroRecommendation from '../components/MacroRecommendation';
 import MetabolismCard from '../components/MetabolismCard';
 import WorkoutSuggestionCard from '../components/WorkoutSuggestionCard';
+import GtaLoading from '../components/GtaLoading';
 
 import { getHealthSummary } from '../api/health';
 import type { HealthSummary } from '../types/types';
@@ -32,7 +33,7 @@ export default function HealthDashboard() {
   }, [loadDashboard]);
 
   if (loading) {
-    return <h2>Loading Health Dashboard...</h2>;
+    return <GtaLoading show text="LOADING HEALTH DATA" />;
   }
 
   if (!summary) {

@@ -1,17 +1,24 @@
 import React, { useState } from 'react';
 import Input from '../components/Input';
 import Button from '../components/Button';
+import GtaLoading from '../components/GtaLoading';
 import { register } from '../api/auth';
 import { useNavigate } from 'react-router-dom';
 
 const RegisterPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   const submit = async () => {
-    await register(email, password);
-    navigate('/login');
+    setLoading(true);
+    try {
+      await register(email, password);
+      navigate('/login');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -34,7 +41,8 @@ const RegisterPage: React.FC = () => {
         boxShadow: "rgba(99, 99, 99, 0.2) 0px 2px 8px 0px",
       }}
     >
-      
+      <GtaLoading show={loading} text="CREATING CRIMINAL RECORD" />
+
       <div style={{
         alignItems:'center',
         display:'flex',
@@ -75,7 +83,7 @@ const RegisterPage: React.FC = () => {
 
       <Input label="Email" value={email} onChange={setEmail} type="email" />
       <Input label="Password" value={password} onChange={setPassword} type="password" />
-      <Button onClick={submit} variant="primary">Register</Button>
+      <Button onClick={submit} variant="primary">{loading ? 'Registering...' : 'Register'}</Button>
       <p>Already have an account? <a href="/login">Login</a></p>
     </div>
   );

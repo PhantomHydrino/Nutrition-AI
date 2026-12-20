@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import { submitRecommendationFeedback } from '../api/health';
+import GtaLoading from './GtaLoading';
 
 interface RecommendationFeedbackProps {
   onSubmitted: () => Promise<void> | void;
@@ -37,6 +38,7 @@ export default function RecommendationFeedback({
 
   return (
     <div className="recommendation-feedback">
+      <GtaLoading show={loading} text="SAVING FEEDBACK" />
       <div className="feedback-heading">
         <h2>🎯 Your Plan Review</h2>
         <p>

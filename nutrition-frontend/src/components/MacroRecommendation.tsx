@@ -1,5 +1,6 @@
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import { Pie } from 'react-chartjs-2';
+import GtaLoading from './GtaLoading';
 import type { HealthSummary } from '../types/types';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
@@ -17,7 +18,7 @@ export const cardStyle: React.CSSProperties = {
 };
 
 export default function MacroRecommendation({ summary }: MacroRecommendationProps) {
-  if (!summary) return <div>Loading...</div>;
+  if (!summary) return <GtaLoading show text="LOADING MACROS" />;
 
   const macros = summary.diet.macros;
 

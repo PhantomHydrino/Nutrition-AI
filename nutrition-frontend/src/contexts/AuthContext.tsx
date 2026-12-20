@@ -3,6 +3,7 @@ import { login as loginApi } from '../api/auth';
 import api, { setAuthToken } from '../api';
 import { useNavigate } from 'react-router-dom';
 import { getHealthProfile } from '../api/health';
+import GtaLoading from '../components/GtaLoading';
 import type { AuthContextType } from '../types/types';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -94,7 +95,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   if (loading == true) {
-    return <div>....loading....</div>;
+    return <GtaLoading show text="BOOTING NUTRITION OS" />;
   }
   return (
     <AuthContext.Provider value={{ token, login, logout, loading, errorMessage, clearError }}>

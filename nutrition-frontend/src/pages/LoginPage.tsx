@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import Input from '../components/Input';
 import Button from '../components/Button';
+import GtaLoading from '../components/GtaLoading';
 import { useAuth } from '../contexts/AuthContext';
 
 const LoginPage: React.FC = () => {
@@ -55,6 +56,7 @@ const LoginPage: React.FC = () => {
       }}
     
     >
+      <GtaLoading show={loading} text="SIGNING IN" />
 
       <div style={{
         alignItems:'center',
